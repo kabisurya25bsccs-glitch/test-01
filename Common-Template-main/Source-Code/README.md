@@ -1,6 +1,8 @@
-# Source-Code/
+﻿# BusBuddy
 
-The Flutter application lives here. All `flutter` commands run from this folder.
+Public-transport assistant for visually impaired commuters. Announces approaching bus number/route, alerts when to board, and tells the user when their stop is next. Uses GPS and nearby-beacon data concepts, with large high-contrast screens for low-vision users.
+
+## Run
 
 ```powershell
 cd Source-Code
@@ -10,11 +12,9 @@ flutter run            # Android device / emulator
 flutter build apk --release
 ```
 
-## Starting a new project here
+## Structure
 
-If this folder is empty, scaffold the app in place:
-
-```powershell
-flutter create . --project-name <your_app> --org com.example --platforms=android,web
-```
-
+- `lib/main.dart` - app entry and high-contrast theme
+- `lib/models/` - bus/stop models
+- `lib/services/` - transit/beacon/GPS mock service
+- `lib/screens/` - home, approaching buses, active trip

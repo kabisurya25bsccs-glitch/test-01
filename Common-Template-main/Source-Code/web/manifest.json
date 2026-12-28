@@ -1,0 +1,12 @@
+﻿{
+  "name": "BusBuddy",
+  "short_name": "BusBuddy",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0B0B0B",
+  "theme_color": "#FFD400",
+  "description": "Public transport assistant for visually impaired commuters.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": []
+}
