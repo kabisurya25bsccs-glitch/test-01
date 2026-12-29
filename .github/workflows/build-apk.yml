@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,8 +33,17 @@ jobs:
       - name: Build release APK
         run: flutter build apk --release
 
+      - name: Copy APK to top level
+        run: cp Common-Template-main/Source-Code/build/app/outputs/flutter-apk/app-release.apk busbuddy-1.0.0.apk
+        working-directory: ${{ github.workspace }}
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: busbuddy-release-apk
           path: Common-Template-main/Source-Code/build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Publish APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "apk-build-${{ github.run_number }}" busbuddy-1.0.0.apk --title "BusBuddy APK ${{ github.run_number }}" --notes "Release APK for build ${{ github.run_number }}"

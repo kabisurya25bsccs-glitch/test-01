@@ -1,10 +1,7 @@
 ﻿import "dart:async";
-import "dart:math";
 import "../models/bus.dart";
 
 class TransitService {
-  final _random = Random();
-
   final List<Bus> _approaching = const [
     Bus(number: "24B", route: "Central Station - Green Park", destination: "Green Park", etaMinutes: 2, distanceMeters: 180, accessible: true),
     Bus(number: "7", route: "Market Square - City Hospital", destination: "City Hospital", etaMinutes: 5, distanceMeters: 650, accessible: true),
