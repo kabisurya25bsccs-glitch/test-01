@@ -91,35 +91,34 @@ class _HomeScreenState extends State<HomeScreen> {
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                    _BigAction(
-                      icon: Icons.directions_bus_filled,
-                      label: "Find My Bus",
-                      subtitle: "Hear approaching buses and routes",
-                      onPressed: () {
-                        _announce("Opening approaching buses. Scanning nearby beacons and GPS.");
-                        Navigator.push(context, MaterialPageRoute(builder: (_) => ApproachingBusesScreen(service: _service)));
-                      },
-                    ),
-                    const SizedBox(height: 16),
-                    _BigAction(
-                      icon: Icons.navigation,
-                      label: "Start My Trip",
-                      subtitle: "Get boarding and stop alerts",
-                      onPressed: () {
-                        _announce("Starting trip. Stop announcements will use GPS and nearby beacons.");
-                        Navigator.push(context, MaterialPageRoute(builder: (_) => ActiveTripScreen(service: _service)));
-                      },
-                    ),
-                    const SizedBox(height: 16),
-                    _BigAction(
-                      icon: Icons.sos,
-                      label: "Emergency Help",
-                      subtitle: "Read aloud emergency guidance",
-                      color: const Color(0xFFFFFFFF),
-                      onPressed: () => _announce("Emergency help. Stay near the bus stop pole. Ask the driver for route 24B to Green Park. Press call for assistance if available."),
-                    ),
-                  ],
-                ),
+                  _BigAction(
+                    icon: Icons.directions_bus_filled,
+                    label: "Find My Bus",
+                    subtitle: "Hear approaching buses and routes",
+                    onPressed: () {
+                      _announce("Opening approaching buses. Scanning nearby beacons and GPS.");
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => ApproachingBusesScreen(service: _service)));
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  _BigAction(
+                    icon: Icons.navigation,
+                    label: "Start My Trip",
+                    subtitle: "Get boarding and stop alerts",
+                    onPressed: () {
+                      _announce("Starting trip. Stop announcements will use GPS and nearby beacons.");
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => ActiveTripScreen(service: _service)));
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  _BigAction(
+                    icon: Icons.sos,
+                    label: "Emergency Help",
+                    subtitle: "Read aloud emergency guidance",
+                    color: const Color(0xFFFFFFFF),
+                    onPressed: () => _announce("Emergency help. Stay near the bus stop pole. Ask the driver for route 24B to Green Park. Press call for assistance if available."),
+                  ),
+                ],
               ),
             ],
           ),
