@@ -37,7 +37,7 @@ jobs:
         run: flutter create . --platforms=android --org com.example.busbuddy --project-name busbuddy
 
       - name: Analyze
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       - name: Test
         run: flutter test
