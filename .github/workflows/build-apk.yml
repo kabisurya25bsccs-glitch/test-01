@@ -27,7 +27,7 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Flutter doctor
+      - name: Flutter version
         run: flutter --version
 
       - name: Install dependencies
@@ -35,6 +35,12 @@ jobs:
 
       - name: Ensure Android platform
         run: flutter create . --platforms=android --org com.example.busbuddy --project-name busbuddy
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
 
       - name: Build release APK
         run: flutter build apk --release
@@ -50,4 +56,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/busbuddy-1.0.0.apk"
-          gh release create "apk-build-${{ github.run_number }}" "$GITHUB_WORKSPACE/busbuddy-1.0.0.apk" --title "BusBuddy APK build ${{ github.run_number }}" --notes "Auto-built release APK (commit ${{ github.sha }})"
+          gh release create "apk-build-${{ github.run_number }}" "$GITHUB_WORKSPACE/busbuddy-1.0.0.apk" --title "BusBuddy APK build ${{ github.run_number }}" --notes "Auto-built release APK (commit ${{ github.sha }}). Includes flutter analyze + flutter test + flutter build apk --release."
