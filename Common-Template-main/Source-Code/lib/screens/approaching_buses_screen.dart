@@ -1,4 +1,4 @@
-﻿import "package:flutter/material.dart";
+import "package:flutter/material.dart";
 import "../models/bus.dart";
 import "../services/transit_service.dart";
 import "active_trip_screen.dart";

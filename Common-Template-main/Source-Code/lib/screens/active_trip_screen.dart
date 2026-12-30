@@ -1,4 +1,4 @@
-﻿import "dart:async";
+import "dart:async";
 import "package:flutter/material.dart";
 import "../models/bus.dart";
 import "../services/transit_service.dart";
